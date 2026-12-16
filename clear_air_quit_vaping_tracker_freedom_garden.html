@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CLEAR AIR // VAPE-FREE GARDEN</title>
+
+  <!-- Sans-serif typography: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090b10',
+            card: '#121620',
+            cardHover: '#181e2c',
+            borderDark: '#212736',
+            mint: '#10b981',
+            tealGlow: '#2dd4bf',
+            violetGlow: '#a855f7',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #090b10;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+
+    /* Tabular numbers so live timer digits never jitter */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle emerald and SOS glow effects */
+    .glow-emerald {
+      box-shadow: 0 0 34px rgba(16, 185, 129, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glow-sos {
+      box-shadow: 0 10px 35px -5px rgba(168, 85, 247, 0.35), 0 0 20px rgba(45, 212, 191, 0.2);
+    }
+
+    .glow-sos:hover {
+      box-shadow: 0 14px 42px -4px rgba(168, 85, 247, 0.5), 0 0 28px rgba(45, 212, 191, 0.32);
+    }
+
+    /* Micro-vibration visual feedback while pressing & holding fingerprint */
+    @keyframes microVibrate {
+      0% { transform: translate(0, 0) scale(0.97); }
+      20% { transform: translate(-1.5px, 1px) scale(0.975); }
+      40% { transform: translate(1.5px, -1px) scale(0.97); }
+      60% { transform: translate(-1px, -1.5px) scale(0.975); }
+      80% { transform: translate(1px, 1.5px) scale(0.97); }
+      100% { transform: translate(0, 0) scale(0.97); }
+    }
+
+    .fingerprint-vibrating {
+      animation: microVibrate 0.14s infinite linear;
+    }
+
+    /* Prevent text selection or callouts during long-press */
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.35s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #212736;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#090b10] text-gray-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Ambient background glow blobs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Main App Container -->
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-24">
+
+    <!-- Header & Settings Button -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-purple-500/20 border border-emerald-500/30 flex items-center justify-center">
+          <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3.5 3.5-6 7.5-6 11a6 6 0 0012 0c0-3.5-2.5-7.5-6-11z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">CLEAR AIR // VAPE-FREE GARDEN</h1>
+          <p class="text-xs text-gray-400">Your personal recovery &amp; puff-free sanctuary</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openSettingsModal()" class="px-3.5 py-2 rounded-xl bg-[#121620] hover:bg-[#181e2c] border border-[#212736] text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition flex items-center gap-2">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"></path>
+          </svg>
+          <span>Set Start Date</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SECTION 1: LIVE VAPE-FREE TIMER & STATS -->
+    <section class="rounded-3xl bg-[#121620]/90 backdrop-blur-md border border-[#212736] p-5 sm:p-8 mb-6 glow-emerald">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Vape-Free Streak</span>
+        </div>
+        <div id="startDateLabel" class="text-xs text-gray-400">
+          Last puff: loading...
+        </div>
+      </div>
+
+      <!-- Timer Grid: Days / Hours / Minutes / Seconds -->
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-4 mb-6">
+        <div class="rounded-2xl bg-[#090b10]/90 border border-[#212736] p-3 sm:p-5 text-center">
+          <div id="timerDays" class="text-2xl sm:text-5xl font-extrabold text-white tabular-nums tracking-tight">0</div>
+          <div id="labelDays" class="text-[11px] sm:text-xs font-medium text-gray-400 mt-1">days</div>
+        </div>
+        <div class="rounded-2xl bg-[#090b10]/90 border border-[#212736] p-3 sm:p-5 text-center">
+          <div id="timerHours" class="text-2xl sm:text-5xl font-extrabold text-emerald-400 tabular-nums tracking-tight">00</div>
+          <div id="labelHours" class="text-[11px] sm:text-xs font-medium text-gray-400 mt-1">hours</div>
+        </div>
+        <div class="rounded-2xl bg-[#090b10]/90 border border-[#212736] p-3 sm:p-5 text-center">
+          <div id="timerMinutes" class="text-2xl sm:text-5xl font-extrabold text-teal-300 tabular-nums tracking-tight">00</div>
+          <div id="labelMinutes" class="text-[11px] sm:text-xs font-medium text-gray-400 mt-1">minutes</div>
+        </div>
+        <div class="rounded-2xl bg-[#090b10]/90 border border-[#212736] p-3 sm:p-5 text-center">
+          <div id="timerSeconds" class="text-2xl sm:text-5xl font-extrabold text-purple-400 tabular-nums tracking-tight">00</div>
+          <div id="labelSeconds" class="text-[11px] sm:text-xs font-medium text-gray-400 mt-1">seconds</div>
+        </div>
+      </div>
+
+      <!-- Vaping-Specific Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-[#090b10]/60 border border-[#212736]/80 px-4 py-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-gray-400">Puffs Avoided</p>
+            <p id="puffsAvoided" class="text-lg font-bold text-white tabular-nums mt-0.5">0 puffs</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#090b10]/60 border border-[#212736]/80 px-4 py-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-gray-400">Money Saved</p>
+            <p id="moneySaved" class="text-lg font-bold text-emerald-400 tabular-nums mt-0.5">$0.00</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#090b10]/60 border border-[#212736]/80 px-4 py-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-gray-400">Cravings Surfed</p>
+            <p id="cravingsSurfedSummary" class="text-lg font-bold text-purple-300 tabular-nums mt-0.5">0 urges</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: EMERGENCY CRAVING BUTTON ("I WANT TO HIT MY VAPE") -->
+    <section class="mb-8">
+      <button onclick="openSosModal()" class="w-full group relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1a1429] via-[#171c2b] to-[#112422] border border-purple-500/40 hover:border-purple-400/70 p-5 sm:p-6 transition-all duration-300 glow-sos text-left flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-teal-400 flex items-center justify-center text-[#090b10] shrink-0 shadow-lg group-hover:scale-105 transition-transform">
+            <!-- Fingerprint Scanner SVG -->
+            <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-500/30 text-[11px] font-semibold text-purple-300 mb-1.5">
+              SOS Craving Relief
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-white group-hover:text-teal-200 transition-colors">
+              I Want to Hit My Vape
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-0.5">
+              Tap to press &amp; hold the fingerprint sensor and breathe through a nicotine urge in 60 seconds
+            </p>
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-gray-300 group-hover:translate-x-1 transition-transform">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </button>
+    </section>
+
+    <!-- SECTION 3: "MY FREEDOM GARDEN" -->
+    <section class="rounded-3xl bg-[#121620]/90 backdrop-blur-md border border-[#212736] p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-white">My Freedom Garden</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              1 Day = 1 Bloom
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-400 mt-1">
+            Choose which flower species blooms next — every 24 hours without vaping brings a new flower to life.
+          </p>
+        </div>
+
+        <!-- Garden Preview / Demo Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="addDemoDay()" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-semibold text-emerald-300 transition flex items-center gap-1.5" title="Preview how your selected flower blooms in the garden">
+            <span>+1 Day (Preview Garden)</span>
+          </button>
+          <button id="resetDemoBtn" onclick="resetDemoDays()" class="hidden px-3 py-2 rounded-xl bg-[#090b10] hover:bg-white/5 border border-[#212736] text-xs text-gray-400 hover:text-gray-200 transition">
+            Reset Preview
+          </button>
+        </div>
+      </div>
+
+      <!-- Flower Species Selector (8 Botanical SVG Species) -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Select flower species for current &amp; upcoming days:</span>
+          <span id="selectedFlowerNameBadge" class="text-xs font-medium text-teal-300">Cherry Blossom</span>
+        </div>
+        <div id="flowerSelectorGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+          <!-- Species cards generated by JS -->
+        </div>
+      </div>
+
+      <!-- Garden Sanctuary Bed -->
+      <div class="rounded-2xl bg-[#090b10] border border-[#212736] p-4 sm:p-6 relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400 mb-4 pb-3 border-b border-[#212736]/70">
+          <span id="gardenStatusText">Today's sprout is growing steadily toward full bloom</span>
+          <span id="totalBloomedBadge" class="text-emerald-400 font-semibold tabular-nums">Bloomed: 0</span>
+        </div>
+
+        <!-- Grid of Bloomed Flowers & Active Sprout -->
+        <div id="gardenGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 min-h-[160px]">
+          <!-- Flower cards generated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN SOS OVERLAY (FINGERPRINT HOLD & BREATHING)                -->
+  <!-- ===================================================================== -->
+  <div id="sosModal" class="fixed inset-0 z-50 hidden bg-[#07090e]/95 backdrop-blur-xl flex flex-col justify-between p-5 sm:p-8 transition-opacity duration-300">
+    <!-- Top SOS Bar -->
+    <div class="max-w-lg w-full mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-purple-300">Craving Surf Mode</span>
+      </div>
+      <button onclick="closeSosModal()" class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-gray-300 transition">
+        Close ✕
+      </button>
+    </div>
+
+    <!-- Center Interactive Breathing & Fingerprint Hold -->
+    <div id="sosActiveView" class="max-w-md w-full mx-auto flex flex-col items-center text-center my-auto py-4">
+      <p class="text-xs sm:text-sm text-gray-400 mb-2">
+        A nicotine craving peaks and fades within minutes. Press &amp; hold the fingerprint and follow the breathing ring.
+      </p>
+
+      <!-- Breathing Phase Guidance -->
+      <h3 id="breathPhaseText" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-1 transition-all">
+        Hold Fingerprint
+      </h3>
+      <p id="breathSubText" class="text-xs sm:text-sm text-teal-300 font-medium h-5 mb-6">
+        Press and hold your finger on the sensor to begin
+      </p>
+
+      <!-- Interactive Fingerprint Sensor + Synchronized Breathing Halos + 60s Progress Ring -->
+      <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center my-2 no-select">
+        <!-- Outer Breathing Ring -->
+        <div id="breathHaloOuter" class="absolute inset-4 rounded-full bg-gradient-to-tr from-purple-500/20 to-teal-400/20 blur-md transition-transform duration-700 ease-in-out scale-75"></div>
+
+        <!-- Inner Breathing Ring -->
+        <div id="breathHaloInner" class="absolute inset-8 rounded-full border border-teal-400/30 bg-teal-400/5 transition-transform duration-700 ease-in-out scale-75"></div>
+
+        <!-- SVG 60-Second Progress Ring -->
+        <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 260 260">
+          <circle cx="130" cy="130" r="116" stroke="#1e2433" stroke-width="6" fill="none" />
+          <circle id="sosProgressCircle" cx="130" cy="130" r="116" stroke="url(#sosGrad)" stroke-width="6" stroke-linecap="round" fill="none"
+                  stroke-dasharray="728.85" stroke-dashoffset="728.85" class="transition-all duration-150" />
+          <defs>
+            <linearGradient id="sosGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#2dd4bf" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Tactile Fingerprint Scanner Button -->
+        <button id="fingerprintBtn"
+                class="relative z-10 w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-[#121620] border-2 border-purple-400/50 hover:border-teal-300 flex flex-col items-center justify-center shadow-2xl transition-colors duration-200 focus:outline-none no-select cursor-pointer"
+                aria-label="Press and hold fingerprint scanner">
+          <svg id="fingerprintSvg" class="w-16 h-16 sm:w-20 sm:h-20 text-purple-300 transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+          </svg>
+          <span id="fingerprintHint" class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mt-2">
+            Press &amp; Hold
+          </span>
+        </button>
+      </div>
+
+      <!-- Countdown Display -->
+      <div class="mt-6 flex flex-col items-center">
+        <div class="text-3xl font-extrabold text-white tabular-nums">
+          <span id="sosSecondsLeft">60</span> <span class="text-base font-medium text-gray-400">sec</span>
+        </div>
+        <p class="text-xs text-gray-500 mt-1">
+          Inhale (4s) — Hold (4s) — Exhale (6s)
+        </p>
+      </div>
+    </div>
+
+    <!-- Craving Surfed Celebration View -->
+    <div id="sosSuccessView" class="hidden max-w-md w-full mx-auto flex flex-col items-center text-center my-auto py-6 animate-fade-up">
+      <div class="w-20 h-20 rounded-3xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 mb-5 shadow-lg">
+        <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">You Surfed the Urge!</h3>
+      <p class="text-sm text-gray-300 leading-relaxed mb-6">
+        The wave has passed, your vape-free streak is intact, and your garden keeps growing. Every urge you ride out rewires your brain for freedom.
+      </p>
+      <div class="w-full rounded-2xl bg-[#121620] border border-[#212736] p-4 mb-6 text-xs text-gray-400">
+        Total cravings surfed: <span id="cravingsSurvivedCount" class="text-emerald-400 font-bold text-sm ml-1">1</span>
+      </div>
+      <button onclick="closeSosModal()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-[#090b10] font-bold text-sm transition shadow-lg">
+        Back to Dashboard &amp; Garden
+      </button>
+    </div>
+
+    <!-- Bottom Encouragement Note -->
+    <div class="max-w-lg w-full mx-auto text-center">
+      <p class="text-[11px] text-gray-500">
+        Tip: Releasing early gently pauses the timer — press and hold again whenever you're ready.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SETTINGS MODAL (LAST PUFF DATE, DAILY PUFFS & VAPE SPEND)             -->
+  <!-- ===================================================================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-[#121620] border border-[#212736] p-6 shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-bold text-white">Vape-Free Settings</h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-xl bg-[#090b10] text-gray-400 hover:text-white flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-400 mb-1.5">Date &amp; time of your last vape puff</label>
+          <input id="inputStartDate" type="datetime-local" class="w-full rounded-xl bg-[#090b10] border border-[#212736] focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-gray-400 mb-1.5">Average puffs per day</label>
+            <input id="inputPuffsPerDay" type="number" min="1" max="2000" class="w-full rounded-xl bg-[#090b10] border border-[#212736] focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-400 mb-1.5">Daily vape spend ($)</label>
+            <input id="inputDailySpend" type="number" step="0.5" min="0.5" max="500" class="w-full rounded-xl bg-[#090b10] border border-[#212736] focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col gap-2.5">
+          <button onclick="saveSettings()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090b10] font-bold text-sm transition">
+            Save Changes
+          </button>
+          <button onclick="restartFromNow()" class="w-full py-2.5 rounded-xl bg-[#090b10] hover:bg-red-500/10 border border-[#212736] hover:border-red-500/40 text-xs font-medium text-gray-300 hover:text-red-300 transition">
+            Reset timer to Right Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-[#181e2c] border border-emerald-500/40 text-xs sm:text-sm font-medium text-emerald-200 shadow-2xl">
+    Saved
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BOTANICAL FLOWER CATALOG (8 ILLUSTRATED SVG SPECIES)
+    // =========================================================================
+    const FLOWER_TYPES = [
+      {
+        id: 'sakura',
+        name: 'Cherry Blossom',
+        accent: '#f472b6',
+        renderSvg: (stage) => {
+          if (stage === 'sprout') return getSproutSvg('#f472b6');
+          return `
+            <svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
+              <path d="M40 74 C40 58, 38 48, 40 36" stroke="#10b981" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M40 58 C30 55, 26 48, 33 46 C37 45, 40 52, 40 58" fill="#059669"/>
+              <path d="M40 52 C50 49, 54 42, 47 40 C43 39, 40 46, 40 52" fill="#10b981"/>
+              <g transform="translate(40,30)">
+                <path d="M0 -18 C7 -18, 10 -8, 0 -2 C-10 -8, -7 -18, 0 -18" fill="#fbcfe8" transform="rotate(0)"/>
+                <path d="M0 -18 C7 -18, 10 -8, 0 -2 C-10 -8, -7 -18, 0 -18" fill="#f9a8d4" transform="rotate(72)"/>
+                <path d="M0 -18 C7 -18, 10 -8, 0 -2 C-10 -8, -7 -18, 0 -18" fill="#fbcfe8" transform="rotate(144)"/>
+                <path d="M0 -18 C7 -18, 10 -8, 0 -2 C-10 -8, -7 -18, 0 -18" fill="#f472b6" transform="rotate(216)"/>
+                <path d="M0 -18 C7 -18, 10 -8, 0 -2 C-10 -8, -7 -18, 0 -18" fill="#f9a8d4" transform="rotate(288)"/>
+                <circle cx="0" cy="0" r="4" fill="#be185d"/>
+                <circle cx="0" cy="0" r="1.8" fill="#fde047"/>
+              </g>
+            </svg>`;
+        }
+      },
+      {
+        id: 'lavender',
+        name: 'Lavender',
+        accent: '#a855f7',
+        renderSvg: (stage) => {
+          if (stage === 'sprout') return getSproutSvg('#a855f7');
+          return `
+            <svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
+              <path d="M40 74 L40 22" stroke="#10b981" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M33 74 L37 32" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+              <path d="M47 74 L43 32" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="40" cy="18" rx="4" ry="5" fill="#c084fc"/>
+              <ellipse cx="36" cy="25" rx="4.5" ry="4" fill="#a855f7"/>
+              <ellipse cx="44" cy="25" rx="4.5" ry="4" fill="#9333ea"/>
+              <ellipse cx="35" cy="33" rx="5" ry="4.5" fill="#c084fc"/>
+              <ellipse cx="45" cy="33" rx="5" ry="4.5" fill="#a855f7"/>
+              <ellipse cx="36" cy="41" rx="4.5" ry="4" fill="#7e22ce"/>
+              <ellipse cx="44" cy="41" rx="4.5" ry="4" fill="#9333ea"/>
+            </svg>`;
+        }
+      },
+      {
+        id: 'lotus',
+        name: 'Lotus',
+        accent: '#2dd4bf',
+        renderSvg: (stage) => {
+          if (stage === 'sprout') return getSproutSvg('#2dd4bf');
+          return `
+            <svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
+              <ellipse cx="40" cy="64" rx="22" ry="5" fill="#065f46" opacity="0.7"/>
+              <path d="M40 62 L40 44" stroke="#10b981" stroke-width="3"/>
+              <path d="M40 48 C22 48, 18 32, 28 28 C34 34, 38 42, 40 48" fill="#5eead4"/>
+              <path d="M40 48 C58 48, 62 32, 52 28 C46 34, 42 42, 40 48" fill="#2dd4bf"/>
+              <path d="M40 48 C28 42, 28 24, 36 20 C39 28, 40 38, 40 48" fill="#99f6e4"/>
+              <path d="M40 48 C52 42, 52 24, 44 20 C41 28, 40 38, 40 48" fill="#5eead4"/>
+              <path d="M40 48 C34 36, 35 20, 40 15 C45 20, 46 36, 40 48" fill="#ccfbf1"/>
+            </svg>`;
+        }
+      },
+      {
+        id: 'rose',
+        name: 'Rose',
+        accent: '#fb7185',
+        renderSvg: (stage) => {
+          if (stage === 'sprout') return getSproutSvg('#fb7185');
+          return `
+            <svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
+              <path d="M40 74 L40 38" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 56 L29 50 L33 59 Z" fill="#059669"/>
+              <path d="M40 50 L51 44 L47 53 Z" fill="#10b981"/>
+              <circle cx="40" cy="28" r="14" fill="#e11d48"/>
+              <path d="M29 26 C29 18, 51 18, 51 26 C51 35, 29 35, 29 26" fill="#f43f5e"/>
+              <path d="M33 27 C33 21, 47 21, 47 27 C47 32, 33 32, 33 27" fill="#fb7185"/>
+              <circle cx="40" cy="26" r="4" fill="#fda4af"/>
+            </svg>`;
+        }
+      },
+      {
+        id: 'sunburst',
+        name: 'Sunburst',
+        accent: '#facc15',
+        renderSvg: (stage) => {
+          if (stage === 'sprout') return getSproutSvg('#facc15');
+          return `
+            <svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
+              <path d="M40 74 L40 36" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M40 56 C28 54, 26 46, 34 45" fill="#10b981"/>
+              <g transform="translate(40,28)">
+                <circle cx="0" cy="0" r="16" fill="#facc15"/>
+                <circle cx="0" cy="0" r="13" fill="#eab308"/>
+                <circle cx="0" cy="0" r="8" fill="#451a03"/>
+                <circle cx="-2" cy="-2" r="1.2" fill="#f59e0b"/>
+                <circle cx="2" cy="2" r="1.2" fill="#f59e0b"/>
+                <circle cx="2" cy="-2" r="1.2" fill="#f59e0b"/>
+              </g>
+            </svg>`;
+        }
+      },
+      {
+        id: 'tulip',
+        name: 'Tulip',
+        accent: '#fb923c',
+        renderSvg: (stage) => {
+          if (stage === 'sprout') return getSproutSvg('#fb923c');
+          return `
+            <svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
+              <path d="M40 74 L40 38" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+              <path d="M40 68 C26 60, 26 44, 34 40 C34 50, 36 60, 40 68" fill="#059669"/>
+              <path d="M40 65 C54 57, 54 42, 46 38 C46 48, 44 58, 40 65" fill="#10b981"/>
+              <path d="M30 22 C30 35, 34 40, 40 40 C46 40, 50 35, 50 22 L45 27 L40 20 L35 27 Z" fill="#fb923c"/>
+            </svg>`;
+        }
+      },
+      {
+        id: 'bluebell',
+        name: 'Bluebell',
+        accent: '#38bdf8',
+        renderSvg: (stage) => {
+          if (stage === 'sprout') return getSproutSvg('#38bdf8');
+          return `
+            <svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
+              <path d="M40 74 Q36 52 40 32" stroke="#10b981" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+              <g transform="translate(40,28)">
+                <circle cx="0" cy="-9" r="6" fill="#38bdf8"/>
+                <circle cx="9" cy="-3" r="6" fill="#7dd3fc"/>
+                <circle cx="6" cy="8" r="6" fill="#38bdf8"/>
+                <circle cx="-6" cy="8" r="6" fill="#0ea5e9"/>
+                <circle cx="-9" cy="-3" r="6" fill="#7dd3fc"/>
+                <circle cx="0" cy="0" r="4" fill="#fef08a"/>
+              </g>
+            </svg>`;
+        }
+      },
+      {
+        id: 'chamomile',
+        name: 'Chamomile',
+        accent: '#e5e7eb',
+        renderSvg: (stage) => {
+          if (stage === 'sprout') return getSproutSvg('#e5e7eb');
+          return `
+            <svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
+              <path d="M40 74 L40 35" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+              <g transform="translate(40,28)">
+                <ellipse cx="0" cy="-11" rx="3.2" ry="7" fill="#f9fafb" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-11" rx="3.2" ry="7" fill="#f3f4f6" transform="rotate(45)"/>
+                <ellipse cx="0" cy="-11" rx="3.2" ry="7" fill="#f9fafb" transform="rotate(90)"/>
+                <ellipse cx="0" cy="-11" rx="3.2" ry="7" fill="#f3f4f6" transform="rotate(135)"/>
+                <ellipse cx="0" cy="-11" rx="3.2" ry="7" fill="#f9fafb" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-11" rx="3.2" ry="7" fill="#f3f4f6" transform="rotate(225)"/>
+                <ellipse cx="0" cy="-11" rx="3.2" ry="7" fill="#f9fafb" transform="rotate(270)"/>
+                <ellipse cx="0" cy="-11" rx="3.2" ry="7" fill="#f3f4f6" transform="rotate(315)"/>
+                <circle cx="0" cy="0" r="5.5" fill="#facc15"/>
+              </g>
+            </svg>`;
+        }
+      }
+    ];
+
+    // Sprout SVG for the current in-progress vape-free day
+    function getSproutSvg(budColor) {
+      return `
+        <svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
+          <ellipse cx="40" cy="70" rx="16" ry="3.5" fill="#1f2937"/>
+          <path d="M40 70 C40 60, 39 52, 40 44" stroke="#10b981" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M40 56 C31 54, 29 47, 36 46 C38 46, 40 51, 40 56" fill="#10b981"/>
+          <path d="M40 53 C49 51, 51 44, 44 43 C42 43, 40 48, 40 53" fill="#34d399"/>
+          <circle cx="40" cy="41" r="4.5" fill="${budColor}" opacity="0.9"/>
+        </svg>`;
+    }
+
+    // =========================================================================
+    // 2. APP STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'clear_air_vapefree_garden_v1';
+
+    let state = {
+      // Default to 3 days and 4 hours vape-free so the timer & garden are immediately showcase-ready
+      startDate: new Date(Date.now() - (3 * 86400 + 4 * 3600 + 18 * 60) * 1000).toISOString(),
+      puffsPerDay: 200,
+      dailySpend: 8.5,
+      selectedFlower: 'sakura',
+      dayFlowers: {
+        1: 'sakura',
+        2: 'lavender',
+        3: 'lotus'
+      },
+      demoExtraDays: 0,
+      cravingsSurvived: 0
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.error('Failed to read localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save localStorage:', e);
+      }
+    }
+
+    function pluralizeEn(count, singular, plural) {
+      return count === 1 ? singular : plural;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 3. LIVE VAPE-FREE TIMER & METRICS UPDATE
+    // =========================================================================
+    let lastRenderedDays = -1;
+
+    function updateTimer() {
+      const startMs = new Date(state.startDate).getTime();
+      const nowMs = Date.now();
+      const diffMs = Math.max(0, nowMs - startMs);
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const realDays = Math.floor(totalSeconds / 86400);
+      const totalDays = realDays + (state.demoExtraDays || 0);
+
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('timerDays').textContent = totalDays;
+      document.getElementById('timerHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('timerMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('timerSeconds').textContent = String(seconds).padStart(2, '0');
+
+      document.getElementById('labelDays').textContent = pluralizeEn(totalDays, 'day', 'days');
+      document.getElementById('labelHours').textContent = pluralizeEn(hours, 'hour', 'hours');
+      document.getElementById('labelMinutes').textContent = pluralizeEn(minutes, 'minute', 'minutes');
+      document.getElementById('labelSeconds').textContent = pluralizeEn(seconds, 'second', 'seconds');
+
+      // Calculate Puffs Avoided & Money Saved on disposables/pods/e-liquid
+      const effectiveDaysFloat = diffMs / (1000 * 86400) + (state.demoExtraDays || 0);
+      const avoidedPuffs = Math.floor(effectiveDaysFloat * state.puffsPerDay);
+      const savedDollars = effectiveDaysFloat * state.dailySpend;
+
+      document.getElementById('puffsAvoided').textContent = `${avoidedPuffs.toLocaleString('en-US')} ${pluralizeEn(avoidedPuffs, 'puff', 'puffs')}`;
+      document.getElementById('moneySaved').textContent = `$${savedDollars.toFixed(2)}`;
+
+      const urgesCount = state.cravingsSurvived || 0;
+      document.getElementById('cravingsSurfedSummary').textContent = `${urgesCount} ${pluralizeEn(urgesCount, 'urge', 'urges')}`;
+
+      // Format last puff date/time
+      const startObj = new Date(state.startDate);
+      const formattedDate = startObj.toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      document.getElementById('startDateLabel').textContent = `Last puff: ${formattedDate}`;
+
+      // Re-render the garden whenever the full day count changes
+      if (totalDays !== lastRenderedDays) {
+        lastRenderedDays = totalDays;
+        renderGarden(totalDays);
+      }
+    }
+
+    // =========================================================================
+    // 4. "MY FREEDOM GARDEN" (SPECIES SELECTOR & BLOOMING GRID)
+    // =========================================================================
+    function renderFlowerSelector() {
+      const container = document.getElementById('flowerSelectorGrid');
+      const currentObj = FLOWER_TYPES.find(f => f.id === state.selectedFlower) || FLOWER_TYPES[0];
+      document.getElementById('selectedFlowerNameBadge').textContent = currentObj.name;
+
+      container.innerHTML = FLOWER_TYPES.map(flower => {
+        const isSelected = flower.id === state.selectedFlower;
+        return `
+          <button onclick="selectFlowerType('${flower.id}')"
+                  class="rounded-2xl p-2.5 border transition-all flex flex-col items-center justify-center gap-1 text-center ${
+                    isSelected
+                      ? 'bg-[#181e2c] border-emerald-400 shadow-md scale-[1.02]'
+                      : 'bg-[#090b10]/80 border-[#212736] hover:border-gray-600 opacity-80 hover:opacity-100'
+                  }">
+            <div class="w-9 h-9 flex items-center justify-center pointer-events-none">
+              ${flower.renderSvg('bloom')}
+            </div>
+            <span class="text-[11px] font-medium ${isSelected ? 'text-white' : 'text-gray-400'} truncate w-full">
+              ${flower.name}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectFlowerType(flowerId) {
+      state.selectedFlower = flowerId;
+      const currentGrowingDay = Math.max(0, lastRenderedDays) + 1;
+      state.dayFlowers[currentGrowingDay] = flowerId;
+      saveState();
+      renderFlowerSelector();
+      renderGarden(Math.max(0, lastRenderedDays));
+      const f = FLOWER_TYPES.find(item => item.id === flowerId);
+      if (f) showToast(`Next bloom set to: ${f.name}`);
+    }
+
+    function renderGarden(completedDays) {
+      const grid = document.getElementById('gardenGrid');
+      const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+      if (state.demoExtraDays > 0) {
+        resetDemoBtn.classList.remove('hidden');
+      } else {
+        resetDemoBtn.classList.add('hidden');
+      }
+
+      document.getElementById('totalBloomedBadge').textContent = `Bloomed: ${completedDays}`;
+
+      // Ensure every completed day has a saved flower species
+      for (let d = 1; d <= completedDays; d++) {
+        if (!state.dayFlowers[d]) {
+          state.dayFlowers[d] = state.selectedFlower;
+        }
+      }
+
+      // Species for the active in-progress sprout
+      const growingDayNum = completedDays + 1;
+      if (!state.dayFlowers[growingDayNum]) {
+        state.dayFlowers[growingDayNum] = state.selectedFlower;
+      }
+      saveState();
+
+      // Current 24-hour cycle completion percentage
+      const startMs = new Date(state.startDate).getTime();
+      const elapsedInCurrentDay = ((Date.now() - startMs) % 86400000) / 86400000;
+      const growthPercent = Math.min(99, Math.max(5, Math.round(elapsedInCurrentDay * 100)));
+
+      document.getElementById('gardenStatusText').textContent =
+        completedDays === 0
+          ? `Day 1 sprout in progress (${growthPercent}%) — your first flower blooms at 24h`
+          : `${completedDays} ${pluralizeEn(completedDays, 'flower', 'flowers')} in bloom, and Day ${growingDayNum} is growing strong`;
+
+      let cardsHtml = '';
+
+      // 1. Render all completed vape-free days as full blooms
+      for (let day = 1; day <= completedDays; day++) {
+        const flowerId = state.dayFlowers[day] || state.selectedFlower;
+        const flowerObj = FLOWER_TYPES.find(f => f.id === flowerId) || FLOWER_TYPES[0];
+
+        cardsHtml += `
+          <div class="rounded-2xl bg-[#121620] border border-[#212736] hover:border-emerald-500/40 p-3.5 flex flex-col items-center justify-between text-center transition group">
+            <div class="w-full flex items-center justify-between text-[10px] text-gray-500 mb-1">
+              <span>Day ${day}</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <div class="my-1 group-hover:scale-110 transition-transform duration-300">
+              ${flowerObj.renderSvg('bloom')}
+            </div>
+            <div class="mt-1">
+              <div class="text-xs font-semibold text-gray-200">${flowerObj.name}</div>
+              <div class="text-[10px] text-emerald-400/90">Bloomed</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. Render the current in-progress day as a sprout with live progress bar
+      const sproutFlowerId = state.dayFlowers[growingDayNum] || state.selectedFlower;
+      const sproutObj = FLOWER_TYPES.find(f => f.id === sproutFlowerId) || FLOWER_TYPES[0];
+
+      cardsHtml += `
+        <div class="rounded-2xl bg-[#121620]/50 border border-dashed border-emerald-500/40 p-3.5 flex flex-col items-center justify-between text-center relative">
+          <div class="w-full flex items-center justify-between text-[10px] text-emerald-300 mb-1">
+            <span>Day ${growingDayNum}</span>
+            <span>${growthPercent}%</span>
+          </div>
+          <div class="my-1 animate-pulse">
+            ${sproutObj.renderSvg('sprout')}
+          </div>
+          <div class="w-full mt-1">
+            <div class="text-xs font-semibold text-gray-300">${sproutObj.name}</div>
+            <div class="w-full bg-[#090b10] h-1.5 rounded-full overflow-hidden mt-1.5">
+              <div class="bg-gradient-to-r from-emerald-500 to-teal-300 h-full rounded-full" style="width: ${growthPercent}%"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = cardsHtml;
+    }
+
+    function addDemoDay() {
+      const nextDay = Math.max(0, lastRenderedDays) + 1;
+      state.dayFlowers[nextDay] = state.selectedFlower;
+      state.demoExtraDays = (state.demoExtraDays || 0) + 1;
+      saveState();
+      lastRenderedDays = -1;
+      updateTimer();
+      showToast('+1 vape-free day added! A new flower bloomed in your garden');
+    }
+
+    function resetDemoDays() {
+      state.demoExtraDays = 0;
+      saveState();
+      lastRenderedDays = -1;
+      updateTimer();
+      showToast('Garden preview reset to your live timer');
+    }
+
+    // =========================================================================
+    // 5. SOS CRAVING RELIEF: FINGERPRINT PRESS & HOLD + HAPTICS + 4-4-6 BREATHING
+    // =========================================================================
+    const SOS_TOTAL_SECONDS = 60;
+    const CIRCLE_CIRCUMFERENCE = 728.85; // 2 * Math.PI * 116
+
+    let isHoldingFingerprint = false;
+    let sosElapsedMs = 0;
+    let sosAnimationFrame = null;
+    let lastFrameTime = 0;
+    let vibrateInterval = null;
+    let currentBreathPhase = '';
+
+    const sosModal = document.getElementById('sosModal');
+    const fingerprintBtn = document.getElementById('fingerprintBtn');
+    const fingerprintSvg = document.getElementById('fingerprintSvg');
+    const fingerprintHint = document.getElementById('fingerprintHint');
+    const breathPhaseText = document.getElementById('breathPhaseText');
+    const breathSubText = document.getElementById('breathSubText');
+    const breathHaloOuter = document.getElementById('breathHaloOuter');
+    const breathHaloInner = document.getElementById('breathHaloInner');
+    const sosProgressCircle = document.getElementById('sosProgressCircle');
+    const sosSecondsLeft = document.getElementById('sosSecondsLeft');
+
+    function openSosModal() {
+      sosElapsedMs = 0;
+      isHoldingFingerprint = false;
+      currentBreathPhase = '';
+
+      document.getElementById('sosActiveView').classList.remove('hidden');
+      document.getElementById('sosSuccessView').classList.add('hidden');
+
+      resetSosVisuals();
+      sosModal.classList.remove('hidden');
+    }
+
+    function closeSosModal() {
+      stopHoldingFingerprint();
+      sosModal.classList.add('hidden');
+    }
+
+    function resetSosVisuals() {
+      const remaining = Math.ceil((SOS_TOTAL_SECONDS * 1000 - sosElapsedMs) / 1000);
+      sosSecondsLeft.textContent = Math.max(0, remaining);
+
+      const progress = Math.min(1, sosElapsedMs / (SOS_TOTAL_SECONDS * 1000));
+      sosProgressCircle.style.strokeDashoffset = CIRCLE_CIRCUMFERENCE * (1 - progress);
+
+      breathPhaseText.textContent = sosElapsedMs > 0 ? 'Paused — Hold Again' : 'Hold Fingerprint';
+      breathSubText.textContent = sosElapsedMs > 0
+        ? 'You’re doing great — press & hold to continue surfing the urge'
+        : 'Press and hold your finger on the sensor to begin';
+      fingerprintHint.textContent = 'Press & Hold';
+
+      fingerprintBtn.classList.remove('fingerprint-vibrating', 'border-teal-300', 'bg-teal-950/30');
+      fingerprintSvg.classList.remove('text-teal-300');
+      fingerprintSvg.classList.add('text-purple-300');
+
+      breathHaloOuter.style.transform = 'scale(0.75)';
+      breathHaloInner.style.transform = 'scale(0.75)';
+    }
+
+    function triggerHapticPulse(pattern) {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try {
+          navigator.vibrate(pattern);
+        } catch (e) {
+          // Ignore if vibration API is unsupported on desktop browsers
+        }
+      }
+    }
+
+    function startHoldingFingerprint(e) {
+      if (e) e.preventDefault();
+      if (isHoldingFingerprint) return;
+      if (sosElapsedMs >= SOS_TOTAL_SECONDS * 1000) return;
+
+      isHoldingFingerprint = true;
+      lastFrameTime = performance.now();
+
+      // Activate tactile vibration + visual micro-shake feedback
+      fingerprintBtn.classList.add('fingerprint-vibrating', 'border-teal-300', 'bg-teal-950/30');
+      fingerprintSvg.classList.remove('text-purple-300');
+      fingerprintSvg.classList.add('text-teal-300');
+      fingerprintHint.textContent = 'Keep Holding...';
+
+      triggerHapticPulse([35, 65, 35]);
+      clearInterval(vibrateInterval);
+      vibrateInterval = setInterval(() => {
+        if (isHoldingFingerprint) {
+          triggerHapticPulse([25, 110]);
+        }
+      }, 450);
+
+      sosAnimationFrame = requestAnimationFrame(updateSosLoop);
+    }
+
+    function stopHoldingFingerprint() {
+      if (!isHoldingFingerprint) return;
+      isHoldingFingerprint = false;
+      cancelAnimationFrame(sosAnimationFrame);
+      clearInterval(vibrateInterval);
+      triggerHapticPulse(0);
+
+      if (sosElapsedMs < SOS_TOTAL_SECONDS * 1000) {
+        resetSosVisuals();
+      }
+    }
+
+    function updateSosLoop(now) {
+      if (!isHoldingFingerprint) return;
+
+      const delta = now - lastFrameTime;
+      lastFrameTime = now;
+      sosElapsedMs += delta;
+
+      // Update circular SVG progress & countdown
+      const progress = Math.min(1, sosElapsedMs / (SOS_TOTAL_SECONDS * 1000));
+      sosProgressCircle.style.strokeDashoffset = CIRCLE_CIRCUMFERENCE * (1 - progress);
+
+      const remaining = Math.ceil((SOS_TOTAL_SECONDS * 1000 - sosElapsedMs) / 1000);
+      sosSecondsLeft.textContent = Math.max(0, remaining);
+
+      // 14-second calming breath cycle: Inhale (4s) -> Hold (4s) -> Exhale (6s)
+      const cycleSec = (sosElapsedMs / 1000) % 14;
+      let phase = '';
+      let sub = '';
+      let scale = 0.8;
+
+      if (cycleSec < 4) {
+        phase = 'Inhale Slowly...';
+        sub = `Breathe in through your nose (${Math.ceil(4 - cycleSec)}s)`;
+        const t = cycleSec / 4;
+        scale = 0.78 + t * 0.42;
+      } else if (cycleSec < 8) {
+        phase = 'Hold Gently';
+        sub = `Hold steady (${Math.ceil(8 - cycleSec)}s)`;
+        scale = 1.2;
+      } else {
+        phase = 'Exhale Slowly...';
+        sub = `Release the tension (${Math.ceil(14 - cycleSec)}s)`;
+        const t = (cycleSec - 8) / 6;
+        scale = 1.2 - t * 0.42;
+      }
+
+      if (phase !== currentBreathPhase) {
+        currentBreathPhase = phase;
+        // Accent haptic pulse on breath phase transitions
+        triggerHapticPulse(60);
+      }
+
+      breathPhaseText.textContent = phase;
+      breathSubText.textContent = sub;
+      breathHaloOuter.style.transform = `scale(${scale.toFixed(3)})`;
+      breathHaloInner.style.transform = `scale(${(scale * 0.95).toFixed(3)})`;
+
+      if (sosElapsedMs >= SOS_TOTAL_SECONDS * 1000) {
+        completeSosChallenge();
+        return;
+      }
+
+      sosAnimationFrame = requestAnimationFrame(updateSosLoop);
+    }
+
+    function completeSosChallenge() {
+      isHoldingFingerprint = false;
+      clearInterval(vibrateInterval);
+      triggerHapticPulse([80, 60, 120]);
+
+      state.cravingsSurvived = (state.cravingsSurvived || 0) + 1;
+      saveState();
+      updateTimer();
+
+      document.getElementById('cravingsSurvivedCount').textContent = state.cravingsSurvived;
+      document.getElementById('sosActiveView').classList.add('hidden');
+      document.getElementById('sosSuccessView').classList.remove('hidden');
+    }
+
+    // Unified pointer + touch/mouse events for reliable long-press across desktop & mobile
+    fingerprintBtn.addEventListener('pointerdown', startHoldingFingerprint);
+    window.addEventListener('pointerup', stopHoldingFingerprint);
+    window.addEventListener('pointercancel', stopHoldingFingerprint);
+    fingerprintBtn.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') {
+        stopHoldingFingerprint();
+      }
+    });
+    fingerprintBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    // =========================================================================
+    // 6. SETTINGS MODAL (LAST PUFF DATE, DAILY PUFFS, DAILY VAPE SPEND)
+    // =========================================================================
+    function openSettingsModal() {
+      const dt = new Date(state.startDate);
+      const tzOffset = dt.getTimezoneOffset() * 60000;
+      const localIso = new Date(dt.getTime() - tzOffset).toISOString().slice(0, 16);
+
+      document.getElementById('inputStartDate').value = localIso;
+      document.getElementById('inputPuffsPerDay').value = state.puffsPerDay;
+      document.getElementById('inputDailySpend').value = state.dailySpend;
+
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function saveSettings() {
+      const dateVal = document.getElementById('inputStartDate').value;
+      const puffsVal = parseInt(document.getElementById('inputPuffsPerDay').value, 10);
+      const spendVal = parseFloat(document.getElementById('inputDailySpend').value);
+
+      if (dateVal) {
+        const parsedDate = new Date(dateVal);
+        if (!isNaN(parsedDate.getTime())) {
+          state.startDate = parsedDate.toISOString();
+        }
+      }
+      if (!isNaN(puffsVal) && puffsVal > 0) state.puffsPerDay = puffsVal;
+      if (!isNaN(spendVal) && spendVal > 0) state.dailySpend = spendVal;
+
+      saveState();
+      lastRenderedDays = -1;
+      updateTimer();
+      closeSettingsModal();
+      showToast('Vape-free settings saved');
+    }
+
+    function restartFromNow() {
+      state.startDate = new Date().toISOString();
+      state.demoExtraDays = 0;
+      state.dayFlowers = { 1: state.selectedFlower };
+      saveState();
+      lastRenderedDays = -1;
+      updateTimer();
+      closeSettingsModal();
+      showToast('Fresh vape-free streak started right now!');
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE ON PAGE LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderFlowerSelector();
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    });
+  </script>
+</body>
+</html>
